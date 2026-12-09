@@ -104,6 +104,7 @@ protected:
   int m_num_mbufs;
   int m_burst_size;
   uint32_t m_lcore_sleep_ns;
+  uint32_t m_arp_lcore_sleep_ns;
   int m_mbuf_cache_size;
 
 private:

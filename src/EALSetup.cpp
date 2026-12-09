@@ -12,6 +12,8 @@
 
 #include <boost/program_options/parsers.hpp>
 
+#include "datahandlinglibs/DataHandlingIssues.hpp"
+
 #include "dpdklibs/EALSetup.hpp"
 #include "dpdklibs/DpdkMempool.hpp"
 #include "dpdklibs/Issues.hpp"
@@ -285,6 +287,7 @@ get_mempool(const std::string& pool_name, int num_mbufs, int mbuf_cache_size, in
 
   if (mbuf_pool == NULL) {
     // ers fatal
+    ers::fatal(dunedaq::datahandlinglibs::InitializationError(ERS_HERE, "Couldn't create rte mempools!"));
     rte_exit(EXIT_FAILURE, "ERROR: Cannot create rte_mempool!\n");
   }
   return dunedaq::dpdklibs::unique_mempool{mbuf_pool};
@@ -313,6 +316,7 @@ init_eal(int argc, const char* argv[])
   // Init EAL
   int ret = rte_eal_init(argc, (char**)argv);
   if (ret < 0) {
+    ers::fatal(dunedaq::datahandlinglibs::InitializationError(ERS_HERE, std::format("EAL initialization failed with error code {}\n", ret)));
     rte_exit(EXIT_FAILURE, "ERROR: EAL initialization failed.\n");
   }
   TLOG() << "EAL initialized with provided parameters.";

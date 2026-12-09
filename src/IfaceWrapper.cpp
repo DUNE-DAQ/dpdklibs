@@ -150,7 +150,8 @@ IfaceWrapper::IfaceWrapper(uint iface_id,
   m_burst_size = iface_cfg->get_burst_size();
   m_mbuf_cache_size = iface_cfg->get_mbuf_cache_size();
 
-  m_lcore_sleep_ns = iface_cfg->get_lcore_sleep_us() * 1000;
+  m_lcore_sleep_ns = iface_cfg->get_lcore_sleep_ns();
+  m_arp_lcore_sleep_ns = iface_cfg->get_arp_lcore_sleep_ns();
   m_socket_id = rte_eth_dev_socket_id(m_iface_id);
 
   m_iface_id_str = iface_cfg->UID();
