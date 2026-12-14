@@ -27,6 +27,9 @@
 
 #include <chrono>
 #include <iostream>
+#include <limits>
+#include <map>
+#include <string>
 #include <thread>
 
 namespace {
@@ -40,7 +43,7 @@ std::string dst_mac_addr = "";
 int payload_bytes = 0; // payload past the DAQEthHeader
 unsigned int lcore_id = 1;
 
-std::atomic<bool> stop_stats{false};
+std::atomic<bool> stop_stats{ false };
 std::atomic<long> num_bursts = 0;
 std::atomic<long> num_packets = 0;
 std::atomic<long> num_bytes = 0;
@@ -205,7 +208,7 @@ main(int argc, char* argv[])
 
   stop_stats.store(true);
   stats.join();
-  
+
   rte_eal_cleanup();
 
   return 0;

@@ -19,8 +19,11 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <map>
 #include <sstream>
+#include <string>
 #include <stdint.h>
+#include <vector>
 
 #include "CLI/App.hpp"
 #include "CLI/Config.hpp"

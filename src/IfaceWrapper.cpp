@@ -38,10 +38,14 @@
 
 #include <chrono>
 #include <format>
+#include <map>
 #include <memory>
 #include <regex>
+#include <set>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 /**
  * @brief TRACE debug levels used in this source file
@@ -231,7 +235,7 @@ IfaceWrapper::IfaceWrapper(uint iface_id,
       m_strict_parsing = false;
     }
   }
-}
+} // NOLINT
 
 //-----------------------------------------------------------------------------
 IfaceWrapper::~IfaceWrapper()
@@ -310,7 +314,7 @@ IfaceWrapper::unset_interface()
   ealutils::iface_stop(m_iface_id);
 
   for (auto& [queue, bufs] : m_arp_bufs) {
-  std::free(bufs);
+    std::free(bufs);
   }
   m_arp_bufs.clear();
 

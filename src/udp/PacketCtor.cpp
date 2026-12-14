@@ -6,6 +6,8 @@
 
 #include "detdataformats/DAQEthHeader.hpp"
 
+#include <string>
+
 #define IPV4_VERSION 4
 
 // DEFAULT_TTL             = 8 -> TTL on wireshark 5

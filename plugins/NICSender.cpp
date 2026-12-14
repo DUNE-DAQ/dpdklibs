@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cinttypes>
+#include <map>
 #include <memory>
 #include <random>
 #include <sstream>
@@ -296,7 +297,7 @@ lcore_main(void* arg)
     rte_eth_tx_done_cleanup(port, lid - 1, 0);
   }
   return 0;
-}
+} // NOLINT
 
 NICSender::~NICSender() {}
 

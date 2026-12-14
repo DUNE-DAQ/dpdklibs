@@ -14,12 +14,16 @@
 
 #include "datahandlinglibs/DataHandlingIssues.hpp"
 
-#include "dpdklibs/EALSetup.hpp"
 #include "dpdklibs/DpdkMempool.hpp"
+#include "dpdklibs/EALSetup.hpp"
 #include "dpdklibs/Issues.hpp"
 
 #include <rte_eal.h>
 #include <rte_ethdev.h>
+
+#include <map>
+#include <string>
+#include <vector>
 
 namespace dunedaq {
 namespace dpdklibs {
@@ -179,10 +183,10 @@ iface_init(uint16_t iface,
   for (q = 0; q < rx_rings; q++) {
 
     rte_mempool* pool = mbuf_pool[q].get();
-    if ((retval = rte_eth_rx_queue_setup(iface, q, nb_rxd, rte_eth_dev_socket_id(iface), NULL, pool)) <
-        0) {
-        TLOG() << "RX queue setup failed: port=" << iface << " queue=" << q << " descriptors=" << nb_rxd
-                << " socket=" << rte_eth_dev_socket_id(iface) << " pool=" << pool << " retval=" << retval << " error=" << rte_strerror(-retval);
+    if ((retval = rte_eth_rx_queue_setup(iface, q, nb_rxd, rte_eth_dev_socket_id(iface), NULL, pool)) < 0) {
+      TLOG() << "RX queue setup failed: port=" << iface << " queue=" << q << " descriptors=" << nb_rxd
+             << " socket=" << rte_eth_dev_socket_id(iface) << " pool=" << pool << " retval=" << retval
+             << " error=" << rte_strerror(-retval);
       throw FailedToConfigureInterface(ERS_HERE, iface, "Rx queues setup", retval);
     }
   }
@@ -257,21 +261,20 @@ iface_init(uint16_t iface,
   }
 
   return 0;
-}// NOLINT
+} // NOLINT
 
-void iface_stop(uint16_t iface)
+void
+iface_stop(uint16_t iface)
 {
   int ret = rte_eth_dev_stop(iface);
   if (ret != 0) {
-    TLOG() << "rte_eth_dev_stop failed for port " << iface
-          << ": " << ret << " (" << rte_strerror(-ret) << ")";
+    TLOG() << "rte_eth_dev_stop failed for port " << iface << ": " << ret << " (" << rte_strerror(-ret) << ")";
     return; // Do not free pools or continue teardown.
   }
 
   ret = rte_eth_dev_close(iface);
   if (ret != 0) {
-    TLOG() << "rte_eth_dev_close failed for port " << iface
-          << ": " << ret << " (" << rte_strerror(-ret) << ")";
+    TLOG() << "rte_eth_dev_close failed for port " << iface << ": " << ret << " (" << rte_strerror(-ret) << ")";
     return; // Keep pools alive; do not proceed to EAL cleanup.
   }
 }
@@ -290,7 +293,7 @@ get_mempool(const std::string& pool_name, int num_mbufs, int mbuf_cache_size, in
     ers::fatal(dunedaq::datahandlinglibs::InitializationError(ERS_HERE, "Couldn't create rte mempools!"));
     rte_exit(EXIT_FAILURE, "ERROR: Cannot create rte_mempool!\n");
   }
-  return dunedaq::dpdklibs::unique_mempool{mbuf_pool};
+  return dunedaq::dpdklibs::unique_mempool{ mbuf_pool };
 }
 
 std::vector<const char*>
@@ -316,7 +319,8 @@ init_eal(int argc, const char* argv[])
   // Init EAL
   int ret = rte_eal_init(argc, (char**)argv);
   if (ret < 0) {
-    ers::fatal(dunedaq::datahandlinglibs::InitializationError(ERS_HERE, std::format("EAL initialization failed with error code {}\n", ret)));
+    ers::fatal(dunedaq::datahandlinglibs::InitializationError(
+      ERS_HERE, std::format("EAL initialization failed with error code {}\n", ret)));
     rte_exit(EXIT_FAILURE, "ERROR: EAL initialization failed.\n");
   }
   TLOG() << "EAL initialized with provided parameters.";

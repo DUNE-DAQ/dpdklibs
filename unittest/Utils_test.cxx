@@ -21,7 +21,9 @@
 #include <limits>
 #include <map>
 #include <string>
+#include <vector>
 #include <unordered_map>
+#include <utility>
 
 using namespace dunedaq::dpdklibs;
 
