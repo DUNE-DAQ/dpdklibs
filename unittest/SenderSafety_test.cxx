@@ -25,8 +25,8 @@
 #include <map>
 #include <string>
 #include <thread>
-#include <vector>
 #include <utility>
+#include <vector>
 
 using namespace dunedaq::dpdklibs;
 

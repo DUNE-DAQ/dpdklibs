@@ -21,8 +21,8 @@
 #include <limits>
 #include <map>
 #include <sstream>
-#include <string>
 #include <stdint.h>
+#include <string>
 #include <vector>
 
 #include "CLI/App.hpp"
