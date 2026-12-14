@@ -11,6 +11,7 @@
 
 #include <ers/Issue.hpp>
 
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>

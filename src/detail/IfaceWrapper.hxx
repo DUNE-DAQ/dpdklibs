@@ -146,7 +146,7 @@ IfaceWrapper::arp_response_runner(void* arg __rte_unused)
 {
 
   // Timespec for opportunistic sleep. Nanoseconds configured in conf.
-  struct timespec sleep_request = { 0, (long)900000 };
+  struct timespec sleep_request = { 0, (long)m_arp_lcore_sleep_ns };
 
   // bool once = true; // One shot action variable.
   uint16_t iface = m_iface_id;
@@ -212,7 +212,7 @@ IfaceWrapper::arp_response_runner(void* arg __rte_unused)
     } // per burst
 
     // If no full buffers in burst...
-    if (m_lcore_sleep_ns) {
+    if (m_arp_lcore_sleep_ns) {
       // Sleep n nanoseconds... (value from config, timespec initialized in lcore first lines)
       /*int response =*/nanosleep(&sleep_request, nullptr);
     }

@@ -17,6 +17,10 @@
 #include <rte_eal.h>
 #include <rte_ethdev.h>
 
+#include <map>
+#include <string>
+#include <vector>
+
 namespace dunedaq {
 namespace dpdklibs {
 namespace ealutils {
@@ -48,7 +52,8 @@ iface_init(uint16_t iface,
            bool with_mq_rss = false,
            bool check_link_status = false);
 
-void iface_stop(uint16_t iface);
+void
+iface_stop(uint16_t iface);
 
 dunedaq::dpdklibs::unique_mempool
 get_mempool(const std::string& pool_name,

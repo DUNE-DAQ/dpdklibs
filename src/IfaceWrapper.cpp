@@ -38,10 +38,14 @@
 
 #include <chrono>
 #include <format>
+#include <map>
 #include <memory>
 #include <regex>
+#include <set>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 /**
  * @brief TRACE debug levels used in this source file
@@ -150,7 +154,8 @@ IfaceWrapper::IfaceWrapper(uint iface_id,
   m_burst_size = iface_cfg->get_burst_size();
   m_mbuf_cache_size = iface_cfg->get_mbuf_cache_size();
 
-  m_lcore_sleep_ns = iface_cfg->get_lcore_sleep_us() * 1000;
+  m_lcore_sleep_ns = iface_cfg->get_lcore_sleep_ns();
+  m_arp_lcore_sleep_ns = iface_cfg->get_arp_lcore_sleep_ns();
   m_socket_id = rte_eth_dev_socket_id(m_iface_id);
 
   m_iface_id_str = iface_cfg->UID();
@@ -230,7 +235,7 @@ IfaceWrapper::IfaceWrapper(uint iface_id,
       m_strict_parsing = false;
     }
   }
-}
+} // NOLINT
 
 //-----------------------------------------------------------------------------
 IfaceWrapper::~IfaceWrapper()
@@ -309,7 +314,7 @@ IfaceWrapper::unset_interface()
   ealutils::iface_stop(m_iface_id);
 
   for (auto& [queue, bufs] : m_arp_bufs) {
-  std::free(bufs);
+    std::free(bufs);
   }
   m_arp_bufs.clear();
 

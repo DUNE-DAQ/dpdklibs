@@ -31,10 +31,12 @@
 #include "logging/Logging.hpp" // NOTE: if ISSUES ARE DECLARED BEFORE include logging/Logging.hpp, TLOG_DEBUG<<issue wont work.
 #include <ers/ers.hpp>
 
+#include <map>
 #include <memory>
 #include <set>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include <folly/ProducerConsumerQueue.h>
 
@@ -104,6 +106,7 @@ protected:
   int m_num_mbufs;
   int m_burst_size;
   uint32_t m_lcore_sleep_ns;
+  uint32_t m_arp_lcore_sleep_ns;
   int m_mbuf_cache_size;
 
 private:

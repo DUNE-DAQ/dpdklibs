@@ -35,6 +35,7 @@
 
 #include <chrono>
 #include <cinttypes>
+#include <deque>
 #include <ios>
 #include <memory>
 #include <sstream>
@@ -241,7 +242,7 @@ DPDKReaderModule::do_configure(const CommandData_t& /*args*/)
   } else {
     TLOG_DEBUG(5) << "iface wrappers are already running!";
   }
-}
+} // NOLINT
 
 void
 DPDKReaderModule::do_start(const CommandData_t&)

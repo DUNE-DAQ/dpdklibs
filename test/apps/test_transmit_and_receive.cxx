@@ -30,7 +30,10 @@
 #include "CLI/Formatter.hpp"
 
 #include <limits>
+#include <map>
 #include <mutex>
+#include <string>
+#include <vector>
 
 using namespace dunedaq::dpdklibs;
 using dunedaq::detdataformats::DAQEthHeader;
